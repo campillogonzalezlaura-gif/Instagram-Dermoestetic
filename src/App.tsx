@@ -187,7 +187,10 @@ export default function App() {
       const response = await fetch("/api/generate-image", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ prompt: post.imagePrompt })
+        body: JSON.stringify({ 
+          prompt: post.imagePrompt,
+          treatment: post.treatment
+        })
       });
 
       if (!response.ok) {
@@ -643,40 +646,6 @@ export default function App() {
             </div>
           )}
 
-          {/* Tab buttons */}
-          <div className="bg-white border border-[#E5E1D8] rounded p-1.5 flex gap-2 shadow-sm">
-            <button
-              onClick={() => setActiveTab("insta")}
-              className={`flex-1 py-2.5 px-4 rounded text-[10px] font-bold tracking-[0.2em] uppercase transition-all duration-200 ${
-                activeTab === "insta"
-                  ? "bg-[#2D2D2D] text-white"
-                  : "text-gray-500 hover:bg-[#F4F1EA]"
-              }`}
-            >
-              📱 Instagram Mockup
-            </button>
-            <button
-              onClick={() => setActiveTab("editor")}
-              className={`flex-1 py-2.5 px-4 rounded text-[10px] font-bold tracking-[0.2em] uppercase transition-all duration-200 ${
-                activeTab === "editor"
-                  ? "bg-[#2D2D2D] text-white"
-                  : "text-gray-500 hover:bg-[#F4F1EA]"
-              }`}
-            >
-              ✍️ Editor de Copys
-            </button>
-            <button
-              onClick={() => setActiveTab("brand")}
-              className={`flex-1 py-2.5 px-4 rounded text-[10px] font-bold tracking-[0.2em] uppercase transition-all duration-200 ${
-                activeTab === "brand"
-                  ? "bg-[#2D2D2D] text-white"
-                  : "text-gray-500 hover:bg-[#F4F1EA]"
-              }`}
-            >
-              📓 Guía de Marca
-            </button>
-          </div>
-
           {/* ACTIVE CONTENT VIEW - PREVIEW ACTIVE POST */}
           {currentPost ? (
             <div className="space-y-6">
@@ -720,8 +689,7 @@ export default function App() {
               </div>
 
               {/* VIEW 1: Instagram feed device visual mockup */}
-              {activeTab === "insta" && (
-                <div className="flex justify-center">
+              <div className="flex justify-center">
                   <div className="w-full max-w-[480px] bg-white border border-[#E5E1D8] rounded overflow-hidden shadow-sm">
                     
                     {/* Mock Insta Head */}
@@ -865,144 +833,6 @@ export default function App() {
 
                   </div>
                 </div>
-              )}
-
-              {/* VIEW 2: Extended rich text copywriter editor */}
-              {activeTab === "editor" && (
-                <div className="bg-white border border-[#E5E1D8] rounded p-6 shadow-sm space-y-6">
-                  
-                  <div>
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] mb-1 block">Part 02</span>
-                    <h3 className="font-serif text-2xl font-light italic text-[#2D2D2D] mb-1">Editor de Copy de Alta Conversión</h3>
-                    <p className="text-xs text-gray-500 font-sans">Ajusta cada una de las partes estratégicas del copy del post antes de copiar o publicarlo.</p>
-                  </div>
-
-                  <div className="space-y-4">
-                    
-                    {/* HOOK edit area */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] font-sans flex items-center gap-1">
-                          🪝 GANCHO (HOOK) DE ALTA CONVERSIÓN
-                        </span>
-                        <button
-                          onClick={() => triggerCopy(currentPost.copy.hook, "hook")}
-                          className="text-[11px] text-[#C5A059] hover:underline flex items-center gap-1 cursor-pointer font-bold uppercase tracking-wider text-[9px]"
-                        >
-                          {copiedStates["hook"] ? "Copiado ✓" : "Copiar"}
-                        </button>
-                      </div>
-                      <textarea
-                        rows={2}
-                        value={currentPost.copy.hook}
-                        onChange={(e) => handleUpdateCopy("hook", e.target.value)}
-                        className="w-full bg-[#FAF9F6] border border-[#E5E1D8] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#C5A059] focus:bg-white text-gray-800 leading-relaxed font-sans font-semibold"
-                      />
-                    </div>
-
-                    {/* BODY edit area */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] font-sans flex items-center gap-1">
-                          🧬 CUERPO (DIVULGACIÓN CIENTÍFICA ACCESIBLE)
-                        </span>
-                        <button
-                          onClick={() => triggerCopy(currentPost.copy.body, "body")}
-                          className="text-[11px] text-[#C5A059] hover:underline flex items-center gap-1 cursor-pointer font-bold uppercase tracking-wider text-[9px]"
-                        >
-                          {copiedStates["body"] ? "Copiado ✓" : "Copiar"}
-                        </button>
-                      </div>
-                      <textarea
-                        rows={6}
-                        value={currentPost.copy.body}
-                        onChange={(e) => handleUpdateCopy("body", e.target.value)}
-                        className="w-full bg-[#FAF9F6] border border-[#E5E1D8] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#C5A059] focus:bg-white text-gray-700 leading-relaxed font-sans"
-                      />
-                    </div>
-
-                    {/* CTA edit area */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] font-sans flex items-center gap-1">
-                          💬 LLAMADA A LA ACCIÓN (CTA ELEGANTE)
-                        </span>
-                        <button
-                          onClick={() => triggerCopy(currentPost.copy.cta, "cta")}
-                          className="text-[11px] text-[#C5A059] hover:underline flex items-center gap-1 cursor-pointer font-bold uppercase tracking-wider text-[9px]"
-                        >
-                          {copiedStates["cta"] ? "Copiado ✓" : "Copiar"}
-                        </button>
-                      </div>
-                      <textarea
-                        rows={2}
-                        value={currentPost.copy.cta}
-                        onChange={(e) => handleUpdateCopy("cta", e.target.value)}
-                        className="w-full bg-[#FAF9F6] border border-[#E5E1D8] rounded p-3 text-xs focus:outline-none focus:ring-1 focus:ring-[#C5A059] focus:bg-white text-[#2D2D2D] leading-relaxed font-sans italic font-medium"
-                      />
-                    </div>
-
-                    {/* HASHTAGS edit area */}
-                    <div className="space-y-1.5">
-                      <div className="flex items-center justify-between">
-                        <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] font-sans">
-                          🏷️ HASHTAGS SELECCIONADOS
-                        </span>
-                        <button
-                          onClick={() => triggerCopy(currentPost.copy.hashtags, "tags")}
-                          className="text-[11px] text-[#C5A059] hover:underline flex items-center gap-1 cursor-pointer font-bold uppercase tracking-wider text-[9px]"
-                        >
-                          {copiedStates["tags"] ? "Copiado ✓" : "Copiar"}
-                        </button>
-                      </div>
-                      <input
-                        type="text"
-                        value={currentPost.copy.hashtags}
-                        onChange={(e) => handleUpdateCopy("hashtags", e.target.value)}
-                        className="w-full bg-[#FAF9F6] border border-[#E5E1D8] rounded px-3 py-2.5 text-xs focus:outline-none focus:ring-1 focus:ring-[#C5A059] focus:bg-white text-gray-600 font-mono"
-                      />
-                    </div>
-
-                  </div>
-
-                </div>
-              )}
-
-              {/* VIEW 3: Brand manual book guidance */}
-              {activeTab === "brand" && (
-                <div className="bg-white border border-[#E5E1D8] rounded p-6 shadow-sm space-y-6">
-                  
-                  <div>
-                    <span className="text-[9px] uppercase tracking-widest font-bold text-[#C5A059] mb-1 block">Part 03</span>
-                    <h3 className="font-serif text-2xl font-light italic text-[#2D2D2D] mb-1">Guía Editorial de la Marca Dermastetic</h3>
-                    <p className="text-xs text-gray-500 font-sans">Reglas estéticas redactadas para directores de contenido, copywriters y coordinadores clínicos.</p>
-                  </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    {brandGuidelines.map((gl) => (
-                      <div key={gl.key} className="bg-[#F4F1EA] border border-[#E5E1D8] rounded p-4 flex flex-col justify-between">
-                        <div>
-                          <span className="font-serif font-light italic text-[#2D2D2D] text-sm block mb-1.5">{gl.title}</span>
-                          <p className="text-[11.5px] text-gray-650 leading-relaxed font-sans">{gl.content}</p>
-                        </div>
-                        <div className="mt-4 pt-3 border-t border-[#E5E1D8] text-[10px] font-mono text-gray-500 whitespace-pre-wrap">
-                          {gl.example}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-
-                  <div className="bg-[#F4F1EA] border border-[#C5A059]/30 rounded p-4 text-xs space-y-2 leading-relaxed text-gray-700">
-                    <span className="font-bold uppercase tracking-wider text-[#C5A059] font-sans text-[9px] tracking-widest flex items-center gap-1">
-                      💡 GUÍA DE CONVERSIÓN INLINE:
-                    </span>
-                    <p>
-                      El principal motor de conversión dermoestético es educar al paciente. Las personas no confían en ofertas baratas para tratamientos médicos faciales complejos como bótox u ojeras. Prefieren comprender la <strong>acción biológica</strong> y la <strong>experiencia sofisticada</strong> de la clínica.
-                    </p>
-                  </div>
-
-                </div>
-              )}
 
               {/* DYNAMIC CONTENT CALENDAR PLANNER (Elegantly structured) */}
               <div className="bg-white border border-[#E5E1D8] rounded p-6 shadow-sm space-y-5">

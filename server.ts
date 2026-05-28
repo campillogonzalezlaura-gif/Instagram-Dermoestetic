@@ -135,9 +135,72 @@ app.post("/api/generate-post", async (req, res) => {
   }
 });
 
+// Smart, ultra-clean aesthetic minimalist fallback image mapped directly to the keyword/treatment to prevent generic placeholders
+function getCleanAestheticFallbackImage(keyword: string): string {
+  const kw = (keyword || "").toLowerCase();
+
+  // 1. Botox, Toxina, Mirada, Arrugas y Expresión
+  if (kw.includes("botox") || kw.includes("bótox") || kw.includes("toxina") || kw.includes("mirada") || kw.includes("arruga") || kw.includes("expresión") || kw.includes("frente")) {
+    const images = [
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop", // soft natural skin close-up
+      "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=600&auto=format&fit=crop", // elegant modern laboratory vibes
+      "https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?q=80&w=600&auto=format&fit=crop"  // tranquil minimal soft skin focus
+    ];
+    return images[Math.floor(Math.random() * images.length)];
+  }
+
+  // 2. Ácido Hialurónico, Hydra, Labios, Relleno, Lips, Volúmenes
+  if (kw.includes("labio") || kw.includes("lip") || kw.includes("hialurónico") || kw.includes("relleno") || kw.includes("volumen") || kw.includes("hidratación") || kw.includes("hydra")) {
+    const images = [
+      "https://images.unsplash.com/photo-1608248597481-496100c8c836?q=80&w=600&auto=format&fit=crop", // clean dense gel droplet with minimalist glass dropper
+      "https://images.unsplash.com/photo-1626015276681-2b446c757c63?q=80&w=600&auto=format&fit=crop", // pure texture droplet on immaculate marble
+      "https://images.unsplash.com/photo-1500840244315-7a31622d03f2?q=80&w=600&auto=format&fit=crop"  // soft touch of skin and hydration
+    ];
+    return images[Math.floor(Math.random() * images.length)];
+  }
+
+  // 3. Láser, Manchas, Melasma, Peeling, Exfoliación, Luminosidad, Tono unificado
+  if (kw.includes("láser") || kw.includes("laser") || kw.includes("mancha") || kw.includes("melasma") || kw.includes("peeling") || kw.includes("exfolia") || kw.includes("luminosidad") || kw.includes("tono") || kw.includes("unifica")) {
+    const images = [
+      "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=600&auto=format&fit=crop", // precise clinical spot-free dermo aesthetic facial towel
+      "https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?q=80&w=600&auto=format&fit=crop", // beautiful minimalist laser-style beam reflecting softly
+      "https://images.unsplash.com/photo-1515377905703-c4788e51af15?q=80&w=600&auto=format&fit=crop"  // radiant, shiny luxury dermo glow oil drops on skin
+    ];
+    return images[Math.floor(Math.random() * images.length)];
+  }
+
+  // 4. Acné, Limpieza, Pureza, Grasa, Exfoliante, Carbon, Poros, Suciedad, Exfoliar
+  if (kw.includes("acné") || kw.includes("acne") || kw.includes("limpieza") || kw.includes("grasa") || kw.includes("poro") || kw.includes("carbon") || kw.includes("purifica") || kw.includes("limpiar")) {
+    const images = [
+      "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop", // pure skincare apothecary glass container on clean textured stones
+      "https://images.unsplash.com/photo-1540555700478-4be289fbecef?q=80&w=600&auto=format&fit=crop", // professional clean laboratory glassware / clinical purity
+      "https://images.unsplash.com/photo-1501719183311-df53de6be99e?q=80&w=600&auto=format&fit=crop"  // crystal-clear water splash representing total purification
+    ];
+    return images[Math.floor(Math.random() * images.length)];
+  }
+
+  // 5. Colágeno, Flacidez, Tensor, Hilo, Cuello, Óvalo facial, Reafirmante
+  if (kw.includes("colágeno") || kw.includes("colageno") || kw.includes("flacidez") || kw.includes("tensor") || kw.includes("hilo") || kw.includes("óvalo") || kw.includes("reafirma")) {
+    const images = [
+      "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=600&auto=format&fit=crop", // luxurious golden skincare serum ampoule
+      "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=600&auto=format&fit=crop", // clinical pure layout detail
+      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop"  // tight pure elastic facial skin close up
+    ];
+    return images[Math.floor(Math.random() * images.length)];
+  }
+
+  // General elegant skincare / default
+  const generalImages = [
+    "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?q=80&w=600&auto=format&fit=crop", // immaculate minimalist skincare serums with clean backdrops
+    "https://images.unsplash.com/photo-1617897903246-719242758050?q=80&w=600&auto=format&fit=crop", // organic warm beige cosmetic jars with smooth drop shadows
+    "https://images.unsplash.com/photo-1608248597481-496100c8c836?q=80&w=600&auto=format&fit=crop"  // pristine glass serum dropping close up
+  ];
+  return generalImages[Math.floor(Math.random() * generalImages.length)];
+}
+
 // 2. ENDPOINT: Generate Image with Imagen 4.0
 app.post("/api/generate-image", async (req, res) => {
-  const { prompt } = req.body;
+  const { prompt, treatment } = req.body;
 
   if (!prompt) {
     return res.status(400).json({ error: "El prompt para imagen es un parámetro requerido." });
@@ -146,8 +209,9 @@ app.post("/api/generate-image", async (req, res) => {
   try {
     const ai = getGeminiClient();
 
-    // The user prompts are in Spanish, let's prepend high-level aesthetic directions and use Imagen 4.0
-    const enhancedPrompt = `${prompt} Editorial skin aesthetics, photorealistic, luxury dermoesthetic clinic, clean soft lighting, 8k, award winning skin textures.`;
+    // Prioritize an extremely clean, minimalist aesthetic that strictly centers on the keyword/treatment
+    const focusKeyword = treatment ? `, focusing specifically on the dermoesthetic concept of ${treatment}` : "";
+    const enhancedPrompt = `Extremely minimalist and clean studio photography${focusKeyword}. ${prompt}. High-end luxury clinical editorial style. Soft pure off-white or light warm beige background, broad empty negative space, ultra-high-fidelity clean skin textures or aesthetic glass product vessel, perfect soft shadows, award-winning beauty visual, 8k, photorealistic.`;
 
     console.log("Generating image with prompt via Imagen 4.0...");
     const response = await ai.models.generateImages({
@@ -169,35 +233,41 @@ app.post("/api/generate-image", async (req, res) => {
     }
 
   } catch (error: any) {
-    console.error("Error generating image via Imagen:", error);
+    const errorStr = String(error?.message || error || "");
+    const errorJSONStr = typeof error === "object" && error !== null ? JSON.stringify(error) : "";
+    const combinedErrorText = (errorStr + " " + errorJSONStr).toLowerCase();
 
-    const errorMessage = error?.message || "";
-    const isPaidPlanRequired = errorMessage.includes("paid plans") || errorMessage.includes("upgrade your account") || errorMessage.includes("INVALID_ARGUMENT") || (error?.status === "INVALID_ARGUMENT");
+    const isPaidPlanRequired = 
+      combinedErrorText.includes("paid plans") || 
+      combinedErrorText.includes("upgrade your account") || 
+      combinedErrorText.includes("invalid_argument") || 
+      error?.status === "INVALID_ARGUMENT" ||
+      error?.status === 400 ||
+      error?.code === 400;
 
-    // Fallback: return a beautiful curated aesthetic clinical image URL to keep the experience completely high-end & functional!
-    const placeholders = [
-      "https://images.unsplash.com/photo-1512290923902-8a9f81dc236c?q=80&w=600&auto=format&fit=crop", // laboratory elegant textures
-      "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=600&auto=format&fit=crop", // soft skin texture
-      "https://images.unsplash.com/photo-1556228720-195a672e8a03?q=80&w=600&auto=format&fit=crop", // elegant cosmetic clinic look
-      "https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?q=80&w=600&auto=format&fit=crop", // beautiful serums
-      "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?q=80&w=600&auto=format&fit=crop", // clinical treatment skin close up
-    ];
-    const index = Math.floor(Math.random() * placeholders.length);
-    const fallbackUrl = placeholders[index];
+    if (isPaidPlanRequired) {
+      console.log("Nota de Sistema: Imagen regulado por Cuenta de Pago (Paid Plan) en Google AI Studio. Aplicando preselección minimalista premium.");
+    } else {
+      console.error("Error generating image via Imagen:", error);
+    }
+
+    // Get a highly specific, minimal & clean dermoesthetic fallback image related specifically to the keyword/treatment!
+    const queryForFallback = treatment || prompt || "";
+    const fallbackUrl = getCleanAestheticFallbackImage(queryForFallback);
 
     if (isPaidPlanRequired) {
       return res.json({
         imageUrl: fallbackUrl,
         offlineSimulated: true,
         paidPlanRequired: true,
-        message: "Imagen requiere una Cuenta de Pago (Paid Plan) en Google AI Studio. Para mantener una estética insuperable, hemos cargado una composición editorial dermoestética de muestra de forma instantánea."
+        message: "Imagen requiere una Cuenta de Pago (Paid Plan) en Google AI Studio. Para mantener una estética impecable y minimalista acorde con tu búsqueda, hemos cargado una composición artística dermoestética relevante de forma instantánea."
       });
     }
 
     res.json({
       imageUrl: fallbackUrl,
       offlineSimulated: true,
-      message: "Se está utilizando una imagen estética de muestra. Para habilitar Imagen 4.0 en tiempo real y que autogenere tomas clínicas editorial únicas, configura tu GEMINI_API_KEY en Secrets."
+      message: "Se está utilizando una imagen minimalista de cortesía asociada a tu tratamiento dermoestético. Para habilitar Imagen 4.0 en tiempo real y que autogenere tomas clínicas editorial únicas, configura tu GEMINI_API_KEY en Secrets."
     });
   }
 });
