@@ -315,4 +315,14 @@ export default function App() {
   };
 
   const getFullCopytext = (post: DermasteticPost) => {
-    return `${post.copy.hook}\n\n${post.copy.body}\n\
+    return `${post.copy.hook}\n\n${post.copy.body}\n\n${post.copy.cta}\n\n${post.copy.hashtags}`;
+  };
+
+  // Assign saved post to a Content Calendar Day
+  const schedulePost = (post: DermasteticPost, day: string) => {
+    const updated = {
+      ...post,
+      scheduledDate: day
+    };
+    
+    const nextSaved = savedPosts.map((p) =>
