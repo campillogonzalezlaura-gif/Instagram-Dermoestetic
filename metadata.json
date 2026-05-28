@@ -1,0 +1,6 @@
+{
+  "name": "Dermastetic Content Studio",
+  "description": "Copiloto de Redes Sociales para la clínica Dermastetic. Genera copys de alta conversión y dirección de arte elegante para Instagram.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

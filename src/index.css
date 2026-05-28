@@ -1,0 +1,46 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Custom gorgeous scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(197, 160, 89, 0.4);
+}
+
+/* Base custom styles to add premium tone */
+body {
+  background-color: #FAF9F6; /* Luxury Warm Off-white / Cream */
+  color: #2D2D2D; /* Soft Elegant Graphite Black */
+  font-family: var(--font-sans);
+}
+
+/* Fallback classes or explicit theme utilities inspired by Sleek Interface theme */
+.text-gold {
+  color: #C5A059;
+}
+.bg-soft {
+  background-color: #F4F1EA;
+}
+.border-gold {
+  borderColor: #C5A059;
+}
+.tracking-widest-extra {
+  letter-spacing: 0.2em;
+}
+
